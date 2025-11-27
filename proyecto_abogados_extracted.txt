@@ -1,0 +1,241 @@
+
+
+--- Page 1 ---
+
+ 
+Quiero que desarrolles una aplicación web profesional, completa, funcional y lista 
+para producción  para la gestión integral de un despacho de abogados, construida 
+con:  
+• Next.js (App Router, TypeScript)  
+• Firebase (Auth, Firestore, Storage, Cloud Functions)  
+• TailwindCSS o Material UI  
+• Despliegue obligatorio en Vercel  
+• Integración completa con WhatsApp Cloud API + IA  
+• Modo claro / oscuro  
+• Sistema multilenguaje (ES/EN)  
+La aplicación debe ser moderna, visualmente atractiva, responsiva , priorizando 
+PC, pero compatible con tablet y móvil.  
+ 
+   FUNCIONALIDADES OBLIGATORIAS  
+  1. Roles y Perfiles  
+Debe incluir los roles:  
+• Administrador  
+• Abogado  
+• Asistente  
+• Cliente  
+Cada rol tendrá permisos y un dashboard distinto.  
+ 
+  2. Autenticación (Firebase Auth)  
+• Login  
+• Registro por invitaci ón (Administrador)  
+• Recuperación de contraseña  
+
+
+--- Page 2 ---
+
+• Protección de rutas  
+• Middleware por rol  
+• Security Rules estrictas  
+• Login personalizado con el logo del despacho  
+ 
+           LOGO PERSONALIZADO POR DESPACHO  
+El administrador debe poder:  
+• Subir un logo en PNG/JPG/SVG  
+• Guardarlo en Firebase Storage  
+• Asociarlo al despacho en Firestore  
+• Mostrar el logo en:  
+o Pantalla de login  
+o Navbar  
+o Sidebar  
+o Dashboard  
+o Pantallas públicas  
+ 
+   MODO OSCURO / MODO CLARO (OBLIGATORIO)  
+El usuario debe poder cambiar en configuración:  
+• Modo claro  
+• Modo oscuro  
+Debe ser:  
+• Guardado en Firestore por usuario  
+• Aplicado globalmente (Theme Provider)  
+• Animado con transición suave  
+ 
+
+
+--- Page 3 ---
+
+   MULTILENGUAJE (ES / EN)  
+Usar:  
+• next-intl 
+o 
+• react-i18next  
+Requisitos:  
+• Detectar idioma del navegador  
+• Permitir cambiar idioma desde configuraci ón 
+• Guardar idioma preferido por usuario  
+• Traducir:  
+o Interfaces  
+o Botones  
+o Mensajes del sistema  
+o Contenido del dashboard  
+ 
+            GESTIÓN DE CASOS  
+Cada caso contiene:  
+id 
+clienteId  
+abogadoId  
+asistentes[]  
+estado  
+proceso (bus visual)  
+documentos[]  
+tareas[]  
+mensajes[]  
+
+
+--- Page 4 ---
+
+cronologia[]  
+fechas  
+ 
+    BUS VISUAL DE ESTADOS DEL PROCESO  
+Debe ser moderno y atractivo.  
+• Basado en timeline o barra avanzada  
+• Actualización en tiempo real (Firestore listeners)  
+• Colores por estado:  
+o Nuevo: azul  
+o En progreso: amarillo  
+o Pendiente: naranja  
+o Completado : verde  
+o Archivado: gris  
+• Reutilizable como componente:  
+/components/ProcessStateBus  
+ 
+     DOCUMENTOS  
+• Storage  
+• Previsualización  
+• Permisos por rol  
+• Links temporales (signed URLs)  
+ 
+   CHAT INTERNO EN TIEMPO REAL  
+• Firestore  
+• Chat por caso  
+• Chat por usuario  
+
+
+--- Page 5 ---
+
+• Archivos ad juntos  
+• Notificaciones push internas y por WhatsApp  
+ 
+                AGENDA Y EVENTOS  
+• Calendario  
+• Recordatorios  
+• Notificaciones automáticas  
+ 
+    NOTIFICACIONES POR WHATSApp (Cloud API)  
+Debe enviar notificaciones automáticas cuando:  
+• se suba un documento  
+• cambie el estado del proceso  
+• se cree una reunión  
+• haya un mensaje nuevo  
+• se cree un caso nuevo  
+Vía Cloud Functions:  
+• Escucha cambios en Firestore  
+• Envía mensajes automáticos al número vinculado  
+ 
+         ASISTENTE IA EN WHATSAPP (OBLIGATORIO)  
+Debe existir un asistente virtual por WhatsApp que:  
+  Responda preguntas naturales como:  
+• “Mándame los documentos de mi caso 112.”  
+• “¿En qué estado está mi caso?”  
+• “¿Cuándo es mi próxima reunión?”  
+• “Habla con mi abogado.”  
+
+
+--- Page 6 ---
+
+• “Explica la fase del proceso en la que estoy.”  
+  Debe poder:  
+• Consultar Firestore  
+• Generar respuestas inteligentes  
+• Entregar links de descarga de documentos  
+• Actualizar información del usuario  
+• Revisar tareas y avances  
+• Enviar mensajes proactivos cuando sea necesario  
+ 
+    WEBHOOK DE WHATSAPP  
+Crear endpoint:  
+/api/whatsapp/route.ts  
+Debe:  
+• Recibir mensajes  
+• Detectar número telefónico  
+• Autenticar usuario  
+• Gestionar contexto conversacional  
+• Responder vía WhatsApp Cloud API  
+• Enviar respuestas generadas por IA  
+• Registrar historial en Firestore  
+ 
+       ESTRUCTURA DEL PROYECTO  
+/src  
+  /app  
+    /api/whatsapp  
+    /auth  
+
+
+--- Page 7 ---
+
+    /dashboard  
+    /cases  
+    /documents  
+    /calendar  
+    /chat  
+    /branding  
+    /settings  
+  /components  
+    /ProcessStateBus  
+    /ThemeToggle  
+    /LanguageSwitcher  
+  /context  
+  /hooks  
+  /services  
+    auth.service.ts  
+    whatsapp.service.ts  
+    ai-agent.service.ts  
+    branding.service.ts  
+    cases.service.ts  
+  /utils  
+  /types  
+/functions  
+  notifyWhatsApp.ts  
+/public  
+ 
+     README COMPLETO  
+
+
+--- Page 8 ---
+
+Debe incluir:  
+1. Introducción  
+2. Tecnologías  
+3. Instalación  
+4. Configuración Firebase  
+5. Configuración WhatsApp Cloud API  
+6. Variables de entorno  
+7. Estructura del proyecto  
+8. Despliegue en Vercel  
+9. Capturas y ejemplos  
+ 
+      DISEÑO UI  
+Estilo:  
+• Moderno  
+• Profesional  
+• Colores corporativos llamativos pero sobrios  
+• Animaciones suaves  
+• Dashboard estilo enterprise legal  
+ 
+    OBJETIVO FINAL  
+Entregar una aplicación totalmente funcional , bonita, escalable , profesional , lista 
+para ser usada por:  
+• Despachos de abogados  
+• Clientes reales  
+• Abogados, asistentes y administradores  
+ 

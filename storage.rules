@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Allow authenticated users to upload into their own case folders or staff folders
+    match /cases/{caseId}/{allPaths=**} {
+      allow write: if request.auth != null && (
+        request.auth.uid == get(/databases/$(database)/documents/cases/$(caseId)).data.clientId || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+
+      allow read: if request.auth != null && (
+        request.auth.uid == get(/databases/$(database)/documents/cases/$(caseId)).data.clientId || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+    }
+
+    // Allow public assets view (logos) only if the file is stored under /branding/public
+    match /branding/public/{file} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.token.role == 'ADMIN';
+    }
+
+    // No other uploads allowed
+    match /{allPaths=**} {
+      allow read: if false;
+      allow write: if false;
+    }
+  }
+}

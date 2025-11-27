@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Users collection: must only allow update on own profile
+    match /users/{userId} {
+      // Allow a user to read and create their own profile; admins can read/list users
+      allow read: if request.auth != null && (request.auth.uid == userId || request.auth.token.role == 'ADMIN');
+      allow create: if request.auth != null && request.auth.uid == userId;
+      // Allow user to update their own profile; admins can also update
+      allow update: if request.auth != null && (request.auth.uid == userId || request.auth.token.role == 'ADMIN');
+      allow delete: if false; // restrict deletion of user documents
+    }
+
+    // Cases: role-based rules (example)
+    match /cases/{caseId} {
+      // Anyone authenticated can create a case — but in practice creation should be
+      // restricted to authorized roles or via backend functions.
+      allow create: if request.auth != null;
+
+      // Read allowed to the client owner or staff roles
+      allow get: if request.auth != null && (resource.data.clientId == request.auth.uid || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']);
+      allow list: if request.auth != null && (request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']);
+
+      // Updates allowed to staff and admins only (and they may have to follow server side validation)
+      allow update: if request.auth != null && (request.auth.token.role in ['ADMIN','LAWYER']);
+      allow delete: if request.auth != null && (request.auth.token.role == 'ADMIN');
+    }
+
+    // Messages / chat per case
+    match /cases/{caseId}/messages/{messageId} {
+      // Allow authenticated users to create messages but only if they belong to the case
+      allow create: if request.auth != null && (
+        // client who owns the case
+        get(/databases/$(database)/documents/cases/$(caseId)).data.clientId == request.auth.uid
+        // or staff roles
+        || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+
+      allow read: if request.auth != null && (
+        get(/databases/$(database)/documents/cases/$(caseId)).data.clientId == request.auth.uid
+        || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+
+      // Prevent direct deletion of messages via client (archive or server side remove only)
+      allow delete: if false;
+    }
+
+    // Documents inside a case
+    match /cases/{caseId}/documents/{docId} {
+      allow create: if request.auth != null && (
+        // staff or owner can add documents
+        request.auth.uid == get(/databases/$(database)/documents/cases/$(caseId)).data.clientId || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+
+      allow read: if request.auth != null && (
+        request.auth.uid == get(/databases/$(database)/documents/cases/$(caseId)).data.clientId || request.auth.token.role in ['ADMIN','LAWYER','ASSISTANT']
+      );
+
+      allow update, delete: if request.auth != null && request.auth.token.role in ['ADMIN','LAWYER'];
+    }
+  }
+}
