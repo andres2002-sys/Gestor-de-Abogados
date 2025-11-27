@@ -69,18 +69,7 @@ npm install --legacy-peer-deps
 - Configure WhatsApp Cloud API webhook to point to `https://<your-vercel-domain>/api/whatsapp`.
 - Ensure Firestore rules are set according to `firebase.rules` before running in production.
 
-## Production notes
+## creador
 
-- Secure admin-only routes with custom claims and middleware.
- - Secure admin-only routes with custom claims and middleware.
- - Before deploying to production, review and deploy `firebase.rules` and `storage.rules` to Firestore and Storage respectively.
-- Use storage signed URLs for secure temporary downloads rather than exposing public buckets.
-- Add monitoring and rate-limiting for Webhooks/Cloud Functions.
-
--Próximos pasos recomendados:
-- Implementar autenticación y roles en Firebase
-- Añadir CRUD completo de casos (Firestore) y subida de archivos a Storage
-- Añadir chat en tiempo real (listeners Firestore)
-- Implementar Cloud Functions para envíos automáticos y conexión con WhatsApp/IA
-
-Si quieres que empiece a trabajar en la Fase 1 (MVP: auth, roles y casos CRUD), dime y me pongo a ello.
+- Andres2002-sys
+Andrés Trespalacios
